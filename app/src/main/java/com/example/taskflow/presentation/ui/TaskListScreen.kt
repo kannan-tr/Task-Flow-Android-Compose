@@ -48,6 +48,21 @@ fun TaskListScreen(
         mutableStateOf<Task?>(null)
     }
 
+    var showDeleteConfirmDialog by remember {
+        mutableStateOf(false)
+    }
+
+    if (showDeleteConfirmDialog) {
+        ConfirmAlertDialog(
+            onDismiss = { showDeleteConfirmDialog = false },
+            onConfirm = {
+                taskViewModel.deleteTask(selectedTask?.taskId ?: 0)
+                showDeleteConfirmDialog = false
+            },
+            message = "Are you sure you want to delete this task?"
+        )
+    }
+
     if (showAddTaskDialog) {
         AlertDialogAddTask(
             onDismiss = { showAddTaskDialog = false },
@@ -123,7 +138,10 @@ fun TaskListScreen(
                             showUpdateTaskDialog = true
                         },
                         onDelete = {
-                            taskViewModel.deleteTask(task.taskId)
+                            selectedTask = task
+                            showDeleteConfirmDialog = true
+
+//                            taskViewModel.deleteTask(task.taskId)
                         }
                     )
                 }
