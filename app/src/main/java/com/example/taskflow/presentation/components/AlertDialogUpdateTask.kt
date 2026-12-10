@@ -1,11 +1,9 @@
-package com.example.taskflow.presentation.ui
+package com.example.taskflow.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
@@ -23,28 +21,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.taskflow.domain.model.Priority
+import com.example.taskflow.data.local.TaskEntity
+import com.example.taskflow.domain.model.TaskStatus
 
 @Composable
-fun AlertDialogAddTask(
+fun AlertDialogUpdateTask(
     modifier: Modifier = Modifier,
+    task: TaskEntity?,
     onDismiss: () -> Unit,
-    onSave: (title: String, description: String, priority: Priority) -> Unit
+    onSave: (title: String, description: String, status: TaskStatus) -> Unit
 ) {
-    var title by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
-    var priority by remember { mutableStateOf(Priority.MEDIUM) }
+    var title by remember(task?.taskId) {
+        mutableStateOf(task?.taskTitle ?: "")
+    }
+
+    var description by remember(task?.taskId) {
+        mutableStateOf(task?.taskDescription ?: "")
+    }
+
+    var status by remember(task?.taskId) {
+        mutableStateOf(task?.taskStatus ?: TaskStatus.PENDING)
+    }
 
     AlertDialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
         title = {
-            Text(text = "Add New Task", fontSize = 20.sp)
+            Text(text = if (task == null) "Add Task" else "Update Task", fontSize = 20.sp)
         },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.SpaceEvenly
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedTextField(
                     value = title,
@@ -61,26 +69,20 @@ fun AlertDialogAddTask(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Text(text = "Task Status:", fontSize = 16.sp)
 
-                Text(text = "Priority:", fontSize = 16.sp)
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Priority.entries.forEach { item ->
+                TaskStatus.entries.forEach { item ->
+                    Column {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.selectable(
-                                selected = (priority == item),
-                                onClick = { priority = item }
+                                selected = status == item,
+                                onClick = { status = item }
                             )
                         ) {
                             RadioButton(
-                                selected = priority == item,
-                                onClick = { priority = item }
+                                selected = status == item,
+                                onClick = { status = item }
                             )
                             Text(text = item.name, modifier = Modifier.padding(start = 2.dp))
                         }
@@ -92,12 +94,12 @@ fun AlertDialogAddTask(
             Button(
                 onClick = {
                     if (title.isNotBlank() && description.isNotBlank()) {
-                        onSave(title.trim(), description.trim(), priority)
+                        onSave(title.trim(), description.trim(), status)
                     }
                 },
                 enabled = title.trim().isNotBlank() && description.trim().isNotBlank()
             ) {
-                Text("Add Task")
+                Text("Save")
             }
         },
         dismissButton = {

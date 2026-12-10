@@ -1,4 +1,4 @@
-package com.example.taskflow.presentation.ui
+package com.example.taskflow.presentation.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth

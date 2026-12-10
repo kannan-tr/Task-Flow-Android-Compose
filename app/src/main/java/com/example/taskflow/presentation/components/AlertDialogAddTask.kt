@@ -1,9 +1,11 @@
-package com.example.taskflow.presentation.ui
+package com.example.taskflow.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
@@ -22,37 +24,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.taskflow.domain.model.Priority
-import com.example.taskflow.domain.model.Task
 
 @Composable
-fun AlertDialogUpdateTask(
+fun AlertDialogAddTask(
     modifier: Modifier = Modifier,
-    task: Task?,
     onDismiss: () -> Unit,
     onSave: (title: String, description: String, priority: Priority) -> Unit
 ) {
-    var title by remember(task?.taskId) {
-        mutableStateOf(task?.taskTitle ?: "")
-    }
-
-    var description by remember(task?.taskId) {
-        mutableStateOf(task?.taskDescription ?: "")
-    }
-
-    var priority by remember(task?.taskId) {
-        mutableStateOf(task?.taskPriority ?: Priority.MEDIUM)
-    }
+    var title by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+    var priority by remember { mutableStateOf(Priority.MEDIUM) }
 
     AlertDialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
         title = {
-            Text(text = if (task == null) "Add Task" else "Update Task", fontSize = 20.sp)
+            Text(text = "Add New Task", fontSize = 20.sp)
         },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.SpaceEvenly
             ) {
                 OutlinedTextField(
                     value = title,
@@ -69,18 +61,16 @@ fun AlertDialogUpdateTask(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                Spacer(modifier = Modifier.height(16.dp))
+
                 Text(text = "Priority:", fontSize = 16.sp)
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Column {
                     Priority.entries.forEach { item ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.selectable(
-                                selected = priority == item,
+                                selected = (priority == item),
                                 onClick = { priority = item }
                             )
                         ) {
@@ -103,7 +93,7 @@ fun AlertDialogUpdateTask(
                 },
                 enabled = title.trim().isNotBlank() && description.trim().isNotBlank()
             ) {
-                Text("Save")
+                Text("Add Task")
             }
         },
         dismissButton = {
