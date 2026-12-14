@@ -25,4 +25,10 @@ interface TaskDAO {
 
     @Query("DELETE FROM tasks WHERE taskId = :taskId")
     suspend fun deleteTask(taskId: Int)
+
+    @Query(
+        "SELECT * FROM tasks WHERE (:query = '' OR taskTitle LIKE '%' || :query || '%' " +
+                "OR taskDescription LIKE '%' || :query || '%') ORDER BY taskCreatedAt DESC"
+    )
+    fun searchTasks(query: String): Flow<List<TaskEntity>>
 }

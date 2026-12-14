@@ -1,5 +1,6 @@
 package com.example.taskflow.data.local
 
+import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -19,5 +20,9 @@ class TaskLocalDBRepositoryImpl @Inject constructor(
 
     suspend fun deleteTask(taskId: Int) {
         taskDAO.deleteTask(taskId)
+    }
+
+    fun searchTasks(query: String): Flow<List<TaskEntity>> {
+        return taskDAO.searchTasks(query)
     }
 }

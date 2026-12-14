@@ -36,6 +36,7 @@ import com.example.taskflow.presentation.components.AlertDialogUpdateTask
 import com.example.taskflow.presentation.components.ConfirmAlertDialog
 import com.example.taskflow.presentation.components.EmptyState
 import com.example.taskflow.presentation.components.ProgressIndicator
+import com.example.taskflow.presentation.components.TaskItem
 import com.example.taskflow.presentation.components.TaskSnackBarHost
 import com.example.taskflow.presentation.components.TaskTopAppBar
 import com.example.taskflow.presentation.components.UIState
@@ -139,7 +140,7 @@ fun DashboardScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            TaskTopAppBar(title = "Task List Screen")
+            TaskTopAppBar(title = "Dashboard")
         },
         floatingActionButton = {
             FloatingActionButton(
@@ -223,60 +224,6 @@ fun DashboardScreen(
                             }
                         }
                     }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun TaskItem(
-    task: TaskEntity,
-    onUpdate: () -> Unit,
-    onDelete: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(
-            Modifier.padding(16.dp)
-        ) {
-            Text(
-                text = task.taskTitle,
-                fontSize = 24.sp
-            )
-
-            Text(
-                text = task.taskDescription,
-                fontSize = 18.sp
-            )
-
-            Text(
-                text = task.taskPriority.toString(),
-                color = if (task.taskPriority.toString() == "HIGH") Color.Red else Color.Black,
-                fontSize = 18.sp
-            )
-
-            Text(
-                text = task.taskStatus.toString(),
-                fontSize = 18.sp
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Button(onClick = {
-                    onUpdate()
-                }) {
-                    Text("Update")
-                }
-
-                Button(onClick = {
-                    onDelete()
-                }) {
-                    Text("Delete")
                 }
             }
         }
