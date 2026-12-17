@@ -76,10 +76,6 @@ fun TasksScreen(
         mutableStateOf(false)
     }
 
-    var searchTask by remember {
-        mutableStateOf("")
-    }
-
     val searchQuery by taskViewModel.searchQuery.collectAsStateWithLifecycle()
 
     val snackBarHostState = remember { SnackbarHostState() }
